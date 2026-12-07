@@ -1,0 +1,127 @@
+/*
+ * LART T28 Acquisition 1: STM32F412RE, front of the car.
+ *
+ * Connector pins come from the T28 wiring diagram. MCU pins are the ones of the
+ * T26_Acquisition_1 CubeMX project: check them against the T28 schematic.
+ */
+/dts-v1/;
+#include <st/f4/stm32f412Xe.dtsi>
+#include <st/f4/stm32f412r(e-g)tx-pinctrl.dtsi>
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+	model = "LART T28 Acquisition 1";
+	compatible = "lart,t28-acq1";
+
+	chosen {
+		zephyr,console = &usart1;
+		zephyr,shell-uart = &usart1;
+		zephyr,sram = &sram0;
+		zephyr,flash = &flash0;
+		zephyr,canbus = &can1;
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		heartbeat_led: led_0 {
+			gpios = <&gpioc 11 GPIO_ACTIVE_HIGH>;
+			label = "Heartbeat LED";
+		};
+	};
+
+	/* digital inputs, no internal pull: the board has an external circuit */
+	zephyr,user {
+		res-gpios = <&gpioc 8 GPIO_ACTIVE_HIGH>;  /* J2-6 */
+		bots-gpios = <&gpioc 7 GPIO_ACTIVE_HIGH>; /* J2-8 */
+	};
+
+	aliases {
+		led0 = &heartbeat_led;
+		watchdog0 = &iwdg;
+		can-autonomous = &can1; /* J1-3 (H) / J1-5 (L) */
+		can-powertrain = &can2; /* J1-4 (H) / J1-6 (L) */
+	};
+};
+
+/* 8 MHz crystal */
+&clk_hse {
+	clock-frequency = <DT_FREQ_M(8)>;
+	status = "okay";
+};
+
+/* SYSCLK = 8 MHz / 4 * 96 / 2 = 96 MHz */
+&pll {
+	div-m = <4>;
+	mul-n = <96>;
+	div-p = <2>;
+	div-q = <4>;
+	clocks = <&clk_hse>;
+	status = "okay";
+};
+
+/* APB1 = 48 MHz (CAN), APB2 = 96 MHz (ADC, UART) */
+&rcc {
+	clocks = <&pll>;
+	clock-frequency = <DT_FREQ_M(96)>;
+	ahb-prescaler = <1>;
+	apb1-prescaler = <2>;
+	apb2-prescaler = <1>;
+};
+
+&usart1 {
+	pinctrl-0 = <&usart1_tx_pa9 &usart1_rx_pa10>;
+	pinctrl-names = "default";
+	current-speed = <115200>;
+	status = "okay";
+};
+
+/* both buses CAN 2.0 at 1 Mbit/s (the T26 board ran the powertrain bus at 500k) */
+&can1 {
+	pinctrl-0 = <&can1_rx_pa11 &can1_tx_pa12>;
+	pinctrl-names = "default";
+	bitrate = <1000000>;
+	status = "okay";
+};
+
+&can2 {
+	pinctrl-0 = <&can2_rx_pb12 &can2_tx_pb13>;
+	pinctrl-names = "default";
+	bitrate = <1000000>;
+	status = "okay";
+};
+
+/* ADC clock = 96 MHz / 4 = 24 MHz (max 36 MHz) */
+&adc123_common {
+	st,adc-prescaler = <4>;
+	status = "okay";
+};
+
+&dma2 {
+	status = "okay";
+};
+
+/* APPS1 PA7 (J2-1), APPS2 PB0 (J2-3), front brake pressure PB1 (J2-5) */
+&adc1 {
+	pinctrl-0 = <&adc1_in7_pa7 &adc1_in8_pb0 &adc1_in9_pb1>;
+	pinctrl-names = "default";
+	/* DMA2 stream 0, channel 0: peripheral to memory, 16-bit */
+	dmas = <&dma2 0 0 (STM32_DMA_PERIPH_RX | STM32_DMA_MEM_16BITS |
+			   STM32_DMA_PERIPH_16BITS) STM32_DMA_FIFO_FULL>;
+	dma-names = "adc";
+	status = "okay";
+};
+
+/* internal channels: measure VDDA and the chip temperature */
+&vref {
+	status = "okay";
+};
+
+&die_temp {
+	status = "okay";
+};
+
+/* independent watchdog, runs from its own 32 kHz oscillator */
+&iwdg {
+	status = "okay";
+};

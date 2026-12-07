@@ -1,0 +1,12 @@
+# Twister build check for the app.
+sample:
+  name: LART firmware
+common:
+  build_only: true
+  integration_platforms:
+    - t28_acq1
+tests:
+  app.default:
+    tags: lart
+    platform_allow:
+      - t28_acq1

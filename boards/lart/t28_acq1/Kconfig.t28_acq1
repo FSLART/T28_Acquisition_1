@@ -1,0 +1,2 @@
+config BOARD_T28_ACQ1
+	select SOC_STM32F412RX

@@ -1,0 +1,17 @@
+# West manifest: pins the Zephyr version and fetches only the modules STM32 builds need.
+# Change `revision` to move the whole project to another Zephyr release.
+manifest:
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+
+  projects:
+    - name: zephyr
+      remote: zephyrproject-rtos
+      revision: v4.5.0
+      import:
+        # Only what STM32 targets need. Remove the allowlist to get every Zephyr module.
+        name-allowlist:
+          - cmsis
+          - cmsis_6
+          - hal_stm32

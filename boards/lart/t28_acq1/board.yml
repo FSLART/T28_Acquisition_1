@@ -1,0 +1,6 @@
+# SoC names: zephyr/soc/st/stm32/soc.yml (e.g. stm32f412rx, stm32f767xx, stm32f103xb).
+board:
+  name: t28_acq1
+  full_name: LART T28 Acquisition 1 (STM32F412RE)
+  socs:
+    - name: stm32f412rx

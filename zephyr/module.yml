@@ -1,0 +1,7 @@
+# Registers this repo as a Zephyr module: boards/ holds board definitions,
+# lib/ holds our reusable code (enabled per app with CONFIG_LART_* options).
+build:
+  cmake: lib
+  kconfig: lib/Kconfig
+  settings:
+    board_root: .

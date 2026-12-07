@@ -1,0 +1,8 @@
+# native_sim/native/64 runs the test as a normal 64-bit Linux program (no 32-bit libs needed).
+tests:
+  lib.brake:
+    tags: lart
+    platform_allow:
+      - native_sim/native/64
+    integration_platforms:
+      - native_sim/native/64

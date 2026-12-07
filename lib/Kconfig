@@ -1,0 +1,16 @@
+menu "LART libraries"
+
+config LART_BRAKE
+	bool "Front brake pressure conversion"
+	help
+	  ADC counts to bar for the Bosch brake pressure sensor.
+	  See lib/include/lart/brake.h.
+
+config LART_DBC
+	bool "T26 DBC pack/unpack code"
+	help
+	  cantools-generated encode/decode functions for the data, powertrain
+	  and autonomous CAN buses, e.g. #include <data_t26.h>. Synced
+	  automatically from FSLART/T26_DBC; see lib/dbc/.
+
+endmenu

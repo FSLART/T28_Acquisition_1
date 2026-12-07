@@ -1,0 +1,14 @@
+# Twister metadata.
+identifier: t28_acq1
+name: LART T28 Acquisition 1 (STM32F412RE)
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+ram: 256
+flash: 512
+supported:
+  - adc
+  - can
+  - gpio
+  - uart
