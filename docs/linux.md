@@ -144,7 +144,7 @@ Debug with GDB: `west debug` (breakpoints, step, inspect variables).
 | `ModuleNotFoundError: No module named 'jsonschema'` (or similar) | Run `west packages pip --install` with the venv active. |
 | Strange Python errors and you use ROS | A sourced ROS setup (`/opt/ros/...`) changes `PYTHONPATH`. Use a terminal without ROS sourced, or `unset PYTHONPATH`. |
 | `Could not find a package configuration file provided by "Zephyr"` | Run `west zephyr-export`. |
-| `No board named 't28_acq1' found` | Repo outside a west workspace: use `just build` (see the README). |
+| `No board named 't28_acq1' found` | Repo outside a west workspace: use `just build` (see the [guide](../GUIDE.md)). |
 | `LIBUSB_ERROR_ACCESS` | Do section 4, replug the ST-LINK. |
 | `Error: init mode failed (unable to connect to the target)` | Check SWD wiring and board power; hold the board's reset button while starting `west flash`. |
 | `Permission denied: '/dev/ttyUSB0'` | `sudo usermod -aG dialout $USER`, then log out and in. |
